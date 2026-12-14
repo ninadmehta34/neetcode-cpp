@@ -45,3 +45,23 @@ NO  → keep a variable (best, count, total), update it inside the loop,
 
 The default return after the loop is there for when the loop ends with no hit. That's return false; after Contains Duplicate's loops, and return {}; after Two Sum II's loop.
 ```
+
+stack<char> st;  push(x)  top()  pop()  empty()    // check empty() before top()
+==  compares,  =  assigns   (if (c = 'a') is always true)
+
+TreeNode* root : an arrow to a node.  root->left  root->right  root->val.  nullptr = no node
+tree recursion: base case (root == nullptr), do the work for this node, recurse on left and right
+
+
+
+```
+RECURSION (trees, DFS, anything that calls itself)
+1. BASE CASE: what is the answer for the smallest/empty input? (nullptr tree: depth 0; empty vector: sum 0)
+2. TRUST: assume the recursive call already returns the correct answer for the smaller piece.
+   Don't trace into it.
+3. COMBINE: given those correct answers, what is the answer for THIS node/step?
+   (maxDepth: 1 + max(left, right).  sum: v[i] + sum(rest).)
+Use the returned values when the answer is built from them (depth, sum).
+Ignore them when the work is done in place (invertTree swaps, then recurses).
+
+```
