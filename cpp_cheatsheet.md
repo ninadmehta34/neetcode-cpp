@@ -65,3 +65,58 @@ Use the returned values when the answer is built from them (depth, sum).
 Ignore them when the work is done in place (invertTree swaps, then recurses).
 
 ```
+
+```
+Recursion
+null checks BEFORE any p->val / p->left (a null arrow has nothing to read)
+A && B: if A is false, B is never evaluated
+
+```
+
+BINARY SEARCH
+compute mid INSIDE the loop: mid = left + (right - left) / 2
+found → return mid;  too small → left = mid + 1;  too big → right = mid - 1
+loop: while (left <= right);  return -1 after the loop
+
+QUEUE / BFS BY LEVELS
+queue<TreeNode*> q;  q.push(x)  q.front()  q.pop()  q.empty()  q.size()
+read front() FIRST, then pop() (pop returns nothing)
+TreeNode* m = q.front(); q.pop();     // m is an arrow to an existing node, not a new one
+one level = loop over a FROZEN count:  int size = q.size();  for (k < size) {...}
+the counter for levels/minutes goes AFTER that for loop, once per level
+
+2D GRID
+rows = grid.size();  cols = grid[0].size();   grid[r][c]
+outer loop r < rows, INNER loop c < cols   (mixed up twice: passed on square grids, failed on others)
+bounds check BEFORE reading the cell: r<0 || r>=rows || c<0 || c>=cols || grid[r][c] != 1
+vector<vector<char>> uses '1'  and  vector<vector<int>> uses 1
+
+GRID DFS (flood fill)
+helper function inside the class, grid by reference (&); r and c are per-call copies
+sink: grid[r][c] = 0 (or '0') marks visited; then call the 4 neighbors
+a call returns to its CALLER, one level at a time
+count islands: count++ on a '1' the scan finds, then dfs. dfs that returns int: return 1 + sum of 4 calls
+
+4 NEIGHBORS (BFS or DFS)
+int dr[4] = {1, -1, 0, 0};  int dc[4] = {0, 0, 1, -1};
+for (int d = 0; d < 4; d++) { int nr = r + dr[d]; int nc = c + dc[d]; ... }
+
+pair<int,int>  p.first  p.second     // two values in one item
+q.push({r, c});                       // push a pair
+auto [r, c] = q.front();              // names r and c; it is NOT a grid index
+
+HEAP (priority_queue)
+priority_queue<int> pq;                                   // max on top
+priority_queue<int, vector<int>, greater<int>> pq;        // min on top (memorize the line)
+pq.push(x)  pq.top()  pq.pop()  pq.size()  pq.empty()    // top() first, then pop()
+push/pop are O(log n), top is O(1)
+
+MY RECURRING SLIPS
+if (a = b)  is assignment, use ==       rows vs cols in the inner loop
+return none  is not C++, use 0 / -1 / {}      missing ; after push_back(...)
+
+/////Remember below for min-first heap///
+using P = pair<int,int>; // from now on, P means pair<int,int>
+priority_queue<P, vector<P>, greater<P>> pq;
+///////////
+
